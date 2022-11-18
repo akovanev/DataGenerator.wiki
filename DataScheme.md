@@ -268,13 +268,13 @@ string jsonData = dg.GenerateJson(scheme);
 
 ## Mapper Profile
 
-`ForType<T>()` - registers a type in the profile. All the subtypes should be registered as well.
+`ForType<T>()` - registers the type in the profile. All the subtypes should be registered as well.
 
-`Ignore(Expression<Func<TType, TProp>> expression)` - excludes a property from data generation.
+`Ignore(Expression<Func<TType, TProp>> expression)` - excludes the property from data generation.
 
-`Property(Expression<Func<TType, TProp>> expression)` - points to a property for which the generation rules should be setup. If a property is not ignored and skipped in the profile, then the defaults will be applied to it.
+`Property(Expression<Func<TType, TProp>> expression)` - points to the property for which the generation rules should be setup. If the property is not ignored and skipped in the profile, then the defaults will be applied to it.
 
-`Assign(Expression<Func<TType, object>> expression` - assigns value for the given property based on the object data.
+`Assign(Expression<Func<TType, object>> expression` - assigns the value for the given property based on the object data.
 
 Just a piece of code again.
 ```csharp
