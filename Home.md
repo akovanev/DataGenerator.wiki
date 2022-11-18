@@ -10,7 +10,7 @@ dotnet add package Akov.DataGenerator
 
 | Version  | Change  |
 |---|---|
-| **1.0 - 1.2**  | Not supported.  |
+| **1.0 - 1.2**  | Not supported. Generation based on json files only. |
 | **1.3**  | `Akov.DataGenerator.Attributes` added.   |
 | **1.3.1**  | Min array size, range validation for `DgLength`, `DgSpacesCount`, `DgFailure` added for attributes.  |
 | **1.4.0**  | Fluent mapper profiles added.  |
