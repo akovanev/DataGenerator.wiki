@@ -1,6 +1,4 @@
-## Define
-
-### Json file
+## Json file
 
 Lets suppose we have the couple of models.
 
@@ -124,7 +122,7 @@ string output = dg.GenerateJson(scheme);
 dg.SaveToFile("data.out.json", output);
 ```
 
-### DataGenerator.Attributes
+## DataGenerator.Attributes
 
 Just a piece of code. 
 
@@ -197,7 +195,7 @@ DataScheme scheme = dg.GetFromType<DgStudentCollection>();
 string jsonData = dg.GenerateJson(scheme);
 ```
 
-### Mapper Profile
+## Mapper Profile
 
 Just a piece of code again.
 ```csharp
