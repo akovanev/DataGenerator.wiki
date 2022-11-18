@@ -18,7 +18,7 @@ class Sku
     public decimal Price {get; set;}
 }
 ```
-`Product.Name`, is just like `Sku.Name`, should contain only symbols `[a-z0-9]`, the length should be between 10 and 20, and 10 and 50 respectively. Ranges for `LastUpdated` and `Price` are also defined. It is expected that all properties may get wrong data with different probability. 
+`Product.Name`, is just like `Sku.Name`, should contain only symbols `[a-z0-9]`, the length should be between 10 and 20, and 10 and 50 respectively. Ranges for `LastUpdated` and `Price` are also defined. It is expected that all properties may receive incorrect data with varying degrees of probability. 
 
 The json file may look like the one below.
 
