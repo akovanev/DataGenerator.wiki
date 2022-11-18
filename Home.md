@@ -2,6 +2,6 @@
 
 There are three main ways how the `DataScheme` can be obtained.
 
-* Using json.
-* Using the attributes from the `Akov.DataGenerator.Attributes` namespace.
-* Using fluent profiles.
+* [Using json](https://github.com/akovanev/DataGenerator/wiki/Json-scheme)
+* [Using DataGenerator.Attributes](https://github.com/akovanev/DataGenerator/wiki/DataGenerator-Attributes)
+* [Using fluent profiles](https://github.com/akovanev/DataGenerator/wiki/Fluent-Profiles)
