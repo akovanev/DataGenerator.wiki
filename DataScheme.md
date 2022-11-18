@@ -1,3 +1,74 @@
+## DataScheme
+
+`root` points to the entry definition.
+
+`definitions` determines objects. 
+
+### Definition
+
+`name` stands for the object name.
+
+`properties` the object properties.
+
+### Properties
+
+`type` the property type. 
+
+Primitive types:
+* `string` the string.
+* `set` one of the list of values.
+* `guid` the guid.
+* `bool` True or False.
+* `int` the integer.
+* `double`the double.
+* `datetime` the datatime.
+
+Complex types:
+
+* `object` the object from definition.
+* `array` the array.
+* `file` the file of values that will be transformed to the `set` primitive type.
+* `calc` the calculated property. Having it means that a custom generator, specifying the property behaviour, and derived from the `CalcGeneratorBase` should be added to the `GeneratorFactory`.
+ 
+`pattern` 
+* for `string` defines all possible characters, e.g. "abcdefghABCFEDGH". Spaces will be added additionally.
+* for `set` defines all possible values separated by comma by default.
+* for `double`, `guid`, `datetime` specifies the output format, e.g. "0.00", "yyyy-MM-dd" etc.
+* for `object` points to the definition name.
+* for `array` points to the definition name if it represents the object type, and to a primitive type otherwise.
+* for `file` specifies the path to an existing file. The data are separated by comma by default. 
+
+`subpattern` is a primitive type pattern used only within arrays of primitive types.
+```
+"name": "prices",
+"type": "array", // <- should be array
+"pattern": "double" , // <- the pattern keyword specifies the type of array
+"subpattern": "0.00", // <- the pattern for the double primitive type
+```
+
+`sequenceSeparator` the separator for the `set` and `file`.
+
+`minLength` the minimum output data length for `string`, the min size for `array`.
+
+`maxLength` the maximum output data length for `string`, the max size for `array`.
+
+`minSpaceCount` the minimum count of spaces in the `string`.
+
+`maxSpaceCount` the maximum count of spaces in the `string`.
+
+`minValue` the minimum value for `int`, `double` and `datetime`.
+
+`maxValue` the maximum value for `int`, `double` and `datetime`.
+
+`failure` means inconsistent data appears with the specified probability.
+* `nullable` the probability that *null* appears.
+* `custom` the probability that the invalid value appears.
+* `range` the probability that the value will be out of range. For `string` that means that the string length will be out of the specified interval.
+
+`customFailure` specifies the value that will appear for the `custom` failure case.
+
+
+
 ## Json file
 
 Lets suppose we have the couple of models.
@@ -196,6 +267,14 @@ string jsonData = dg.GenerateJson(scheme);
 ```
 
 ## Mapper Profile
+
+`ForType<T>()` - registers a type in the profile. All the subtypes should be registered as well.
+
+`Ignore(Expression<Func<TType, TProp>> expression)` - excludes a property from data generation.
+
+`Property(Expression<Func<TType, TProp>> expression)` - points to a property for which the generation rules should be setup. If a property is not ignored and skipped in the profile, then the defaults will be applied to it.
+
+`Assign(Expression<Func<TType, object>> expression` - assigns value for the given property based on the object data.
 
 Just a piece of code again.
 ```csharp
