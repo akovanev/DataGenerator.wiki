@@ -8,7 +8,7 @@ dotnet add package Akov.DataGenerator
 
 ## Usage
 
-`Akov.DataGenerator` library helps to generate random data based on the [DataScheme](https://github.com/akovanev/DataGenerator/blob/master/Akov.DataGenerator/Scheme/DataScheme.cs).
+`Akov.DataGenerator` library helps to generate random data based on its internal [DataScheme](https://github.com/akovanev/DataGenerator/blob/master/Akov.DataGenerator/Scheme/DataScheme.cs).
 
 There are three main ways how the `DataScheme` can be obtained.
 
