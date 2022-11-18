@@ -12,7 +12,7 @@ dotnet add package Akov.DataGenerator
 
 There are three main ways how the `DataScheme` can be obtained.
 
-* [Using json](https://github.com/akovanev/DataGenerator/wiki/Input-Json-Scheme)
+* [Using json file](https://github.com/akovanev/DataGenerator/wiki/Input-Json-Scheme)
 * [Using DataGenerator.Attributes](https://github.com/akovanev/DataGenerator/wiki/DataGenerator-Attributes)
 * [Using fluent profiles](https://github.com/akovanev/DataGenerator/wiki/Fluent-Profiles)
 
