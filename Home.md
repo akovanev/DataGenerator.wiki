@@ -1,3 +1,11 @@
+## Setup
+
+Install [Akov.DataGenerator](https://www.nuget.org/packages/Akov.DataGenerator) NuGet package.
+
+```
+dotnet add package Akov.DataGenerator
+```
+
 ## Usage
 
 `Akov.DataGenerator` library helps to generate random data based on the [DataScheme](https://github.dev/akovanev/DataGenerator/blob/master/Akov.DataGenerator/Scheme/DataScheme.cs).
