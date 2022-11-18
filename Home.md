@@ -32,5 +32,5 @@ T GenerateObject<T>(DgProfileBase profile)
 
 At this moment, object generation is literally deserialization of the built json. 
 
-*Json first* approach was chosen to introduce **Random Failure** feature. If it is enabled, then the generated json is supposed to be *invalid/incorrect* for some objects, and deserialization may fail unless specific error handling is added. Like in this [example](https://github.com/akovanev/DataGenerator/blob/09471d67d11e1c9df21a67d7d8f25d9a8d117d55/Akov.DataGenerator.Demo/StudentsSample/Responses/Student.cs#L49) based on using `Newtonsoft.Json`. Unfortunately, `System.Text.Json` doesn't support this behavior yet.
+*Json first* approach was chosen to introduce **Random Failure** feature. If it is enabled, then the generated json is supposed to be *invalid/incorrect* for some objects, and deserialization may fail unless specific error handling is added. Like in this [example](https://github.com/akovanev/DataGenerator/blob/09471d67d11e1c9df21a67d7d8f25d9a8d117d55/Akov.DataGenerator.Demo/StudentsSample/Responses/Student.cs#L49) based on `Newtonsoft.Json` usage. Unfortunately, `System.Text.Json` doesn't support this behavior yet.
 
