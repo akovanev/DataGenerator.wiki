@@ -1,6 +1,4 @@
-## Generators
-
-### UIntGenerator
+## UIntGenerator
 
 ```csharp
 public class UIntGenerator : GeneratorBase
@@ -35,7 +33,7 @@ string output = dg.GenerateJson(scheme);
 ```
 Calling the `GetRandomInstance` method, and passing `nameof(method)` as a parameter, should return the unique `Random` instance. Please do use it, rather than create your own `Random` object, as in this case, the randomness of the data will be lost at some extent.
 
-### CalcGenerator 
+## CalcGenerator 
 
 ```csharp
 public class StudentCalcGenerator : CalcGeneratorBase
