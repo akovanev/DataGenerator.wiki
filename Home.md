@@ -14,7 +14,7 @@ There are three main ways how the `DataScheme` can be obtained.
 
 * [Using json file](https://github.com/akovanev/DataGenerator/wiki/DataScheme#json-file)
 * [Using DataGenerator.Attributes](https://github.com/akovanev/DataGenerator/wiki/DataScheme#datageneratorattributes)
-* [Using fluent profiles](https://github.com/akovanev/DataGenerator/wiki/DataScheme#mapper-profile)
+* [Using mapper profiles](https://github.com/akovanev/DataGenerator/wiki/DataScheme#mapper-profile)
 
 The [DG](https://github.com/akovanev/DataGenerator/blob/master/Akov.DataGenerator/DG.cs) output for the first two can then be represented as a json string or a generic object.
 ```csharp
