@@ -8,7 +8,7 @@ dotnet add package Akov.DataGenerator
 
 ## Usage
 
-`Akov.DataGenerator` library helps to generate random data based on the [DataScheme](https://github.dev/akovanev/DataGenerator/blob/master/Akov.DataGenerator/Scheme/DataScheme.cs).
+`Akov.DataGenerator` library helps to generate random data based on the [DataScheme](https://github.com/akovanev/DataGenerator/blob/master/Akov.DataGenerator/Scheme/DataScheme.cs).
 
 There are three main ways how the `DataScheme` can be obtained.
 
@@ -16,7 +16,7 @@ There are three main ways how the `DataScheme` can be obtained.
 * [Using DataGenerator.Attributes](https://github.com/akovanev/DataGenerator/wiki/DataGenerator-Attributes)
 * [Using fluent profiles](https://github.com/akovanev/DataGenerator/wiki/Fluent-Profiles)
 
-The [DG](https://github.dev/akovanev/DataGenerator/blob/master/Akov.DataGenerator/DG.cs) output for the first two can then be represented as a json string or a generic object.
+The [DG](https://github.com/akovanev/DataGenerator/blob/master/Akov.DataGenerator/DG.cs) output for the first two can then be represented as a json string or a generic object.
 ```csharp
 string GenerateJson(DataScheme scheme)
 T GenerateObject<T>(DataScheme scheme)
@@ -27,3 +27,10 @@ When dealing with profiles there is no public method populating the `DataScheme`
 string GenerateJson<T>(DgProfileBase profile)
 T GenerateObject<T>(DgProfileBase profile)
 ```
+
+## What should you be aware of?
+
+At this moment, object generation is literally deserialization of the built json. 
+
+*Json first* approach was chosen to introduce **Random Failure** feature. If it is enabled, then the generated json is supposed to be *invalid/incorrect* for some objects, and deserialization may fail unless specific error handling is added. Like in this [example](https://github.com/akovanev/DataGenerator/blob/09471d67d11e1c9df21a67d7d8f25d9a8d117d55/Akov.DataGenerator.Demo/StudentsSample/Responses/Student.cs#L49) based on using `Newtonsoft.Json`. Unfortunately, `System.Text.Json` doesn't support this behavior yet.
+
