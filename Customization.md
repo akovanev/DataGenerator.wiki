@@ -1,6 +1,6 @@
 ## Generators
 
-### `UIntGenerator`
+### UIntGenerator
 
 ```csharp
 public class UIntGenerator : GeneratorBase
