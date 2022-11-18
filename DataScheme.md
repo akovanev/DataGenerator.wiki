@@ -111,6 +111,7 @@ The json file may look like the one below.
     }
   ]
 }
+```
 
 The `root` value `"Root"` specifies the `name` of the definition to entry. Every definition consists of a list of properties that may point to other definitions. There should not be circular references though.
 
