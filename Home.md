@@ -10,6 +10,7 @@ dotnet add package Akov.DataGenerator
 
 | Version  | Change  |
 |---|---|
+| **1.5.1**  | net7.0;net6.0;netstandard2.1 supported in TargetFrameworks  |
 | **1.5.0**  | Assigning the properties values added to mapper profiles.  |
 | **1.4.1**  | `DG` extended with `GenerateObject` methods and `FileReadConfig`. |
 | **1.4.0**  | Fluent mapper profiles added.  |
