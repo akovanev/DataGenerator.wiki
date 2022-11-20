@@ -6,18 +6,7 @@ Install [Akov.DataGenerator](https://www.nuget.org/packages/Akov.DataGenerator) 
 dotnet add package Akov.DataGenerator
 ```
 
-## Changelog
-
-| Version  | Change  |
-|---|---|
-| **1.5.2**  | Custom generators support added for attributes and mapper profiles. |
-| **1.5.1**  | net7.0;net6.0;netstandard2.1 support added. |
-| **1.5.0**  | Assigning the properties values added to mapper profiles.  |
-| **1.4.1**  | `DG` extended with `GenerateObject` methods and `FileReadConfig`. |
-| **1.4.0**  | Fluent mapper profiles added.  |
-| **1.3.1**  | Min array size, range validation for `DgLength`, `DgSpacesCount`, `DgFailure` added.  |
-| **1.3**  | `Akov.DataGenerator.Attributes` added.   |
-| **1.0 - 1.2**  | *Not supported*. Generation based on json files only. |
+[Changelog](https://github.com/akovanev/DataGenerator/wiki/Changelog)
 
 ## Usage
 
