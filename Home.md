@@ -21,13 +21,17 @@ There are three main ways how the `DataScheme` can be obtained.
 The [DG](https://github.com/akovanev/DataGenerator/blob/master/Akov.DataGenerator/DG.cs) output for the first two can then be represented as a json string or a generic object.
 ```csharp
 string GenerateJson(DataScheme scheme)
+string GenerateJsonCollection(DataScheme scheme, int count)
 T GenerateObject<T>(DataScheme scheme)
+IEnumerable<T> GenerateObjectCollection<T>(DataScheme scheme, int count)
 ```
 
 When dealing with profiles there is no public method populating the `DataScheme`. Instead you can directly get the output.
 ```csharp
 string GenerateJson<T>(DgProfileBase profile)
+string GenerateJsonCollection<T>(DgProfileBase profile, int count)
 T GenerateObject<T>(DgProfileBase profile)
+IEnumerable<T> GenerateObjectCollection<T>(DgProfileBase profile, int count)
 ```
 
 ## What should you be aware of?
