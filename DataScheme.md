@@ -223,6 +223,11 @@ public class DgStudent
     [DgCalc] //supposed to be calculated
     public string? FullName { get; set; }
 
+    [DgGenerator(TemplateType.Phone)]
+    [DgPattern("+45 ## ## ## ##;+420 ### ### ###")]
+    [DgFailure(NullProbability = 0.05)]
+    public string? Phone { get; set; }
+
     [DgGenerator("my_custom_uint_generator")]
     [DgRange(Max = 5)]
     public int Year { get; set; }
@@ -258,6 +263,14 @@ public class DgStudent
     public List<DgSubject>? Subjects { get; set; }
 
     public DgSubject? Subject { get; set; }
+
+    [DgPattern("##.##")]
+    [DgRange(Min = 9.50, Max = 99.50)]
+    public Decimal Discount { get; set; }
+        
+    [DgLength(Min = 4, Max = 16)]
+    [DgFailure(NullProbability = 0.1)]
+    public byte[]? Signature { get; set; }
 }
 
 // ...
@@ -297,22 +310,27 @@ public class StudentsTestProfile : DgProfileBase
             .Property(s => s.FirstName).FromFile("firstnames.txt").Failure(nullable: 0.1)
             .Property(s => s.LastName).FromFile("lastnames.txt").Failure(nullable: 0.1)
             .Property(s => s.FullName).Assign(s => $"{s.FirstName} {s.LastName}")
-            .Property(s => s.Year).UseGenerator("my_custom_uint_generator").Range(5)
+            .Property(s => s.Phone).UseGenerator(TemplateType.Phone)
+                .Pattern("+45 ## ## ## ##;+420 ### ### ###")
+                .Failure(nullable: 0.05)
+            .Property(s => s.Year).UseGenerator(StudentGeneratorFactory.UintGenerator).Range(5)
             .Property(s => s.Variant).HasJsonName("test_variant")
             .Property(s => s.TestAnswers).HasJsonName("test_answers").Length(5).Range(1, 5)
             .Property(s => s.EncodedSolution).HasJsonName("encoded_solution")
-                .Pattern("abcdefghijklmnopqrstuvwxyz0123456789").Length(15, 50).Spaces(1,3)
+                .Pattern(StringGenerator.AbcNum).Length(15, 50).Spaces(1,3)
                 .Failure(0.1, 0.1, 0.05, "####-####-####" )
             .Property(s => s.LastUpdated).HasJsonName("last_updated").Pattern("dd/MM/yy")
                 .Range("20/10/19","01/01/20").Failure(0.2, 0.2, 0.1)
-            .Property(s => s.Subjects).Length(4);
+            .Property(s => s.Subjects).Length(4)
+            .Property(s => s.Discount).Pattern("##.##").Range(9.50, 99.50)
+            .Property(s => s.Signature).Length(4, 16).Failure(nullable: 0.1);
 
         ForType<Subject>()
             .Property(s => s.EncodedDescription).HasJsonName("encoded_description")
-                .Pattern("abcdefghijklmnopqrstuvwxyz0123456789").Length(10, 20)
+                .Pattern(StringGenerator.AbcLowerNum).Length(10, 20)
             .Property(s => s.Attempts).Range(1, 10)
             .Property(s => s.TotalPrices).HasJsonName("total_prices").SubTypePattern("0.00")
-            .Range(0, 125.0).Length(2).Failure(0.15, 0.2, 0.05, "####");
+                .Range(0, 125.0).Length(2).Failure(0.15, 0.2, 0.05, "####");
     }
 }
 
