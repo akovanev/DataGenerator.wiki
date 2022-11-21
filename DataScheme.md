@@ -20,8 +20,11 @@ Primitive types:
 * `guid` the guid.
 * `bool` True or False.
 * `int` the integer.
-* `double`the double.
+* `double` the double.
+* `decimal` the decimal.
 * `datetime` the datatime.
+* `phone` the phone.
+* `bytearray` array of bytes.
 
 Complex types:
 
@@ -32,8 +35,9 @@ Complex types:
  
 `pattern` 
 * for `string` defines all possible characters, e.g. "abcdefghABCFEDGH". Spaces will be added additionally.
+* for `phone` all # will be changed to a random digit.
 * for `set` defines all possible values separated by comma by default.
-* for `double`, `guid`, `datetime` specifies the output format, e.g. "0.00", "yyyy-MM-dd" etc.
+* for `double`, `decimal`, `guid`, `datetime` specifies the output format, e.g. "0.00", "yyyy-MM-dd" etc.
 * for `object` points to the definition name.
 * for `array` points to the definition name if it represents the object type, and to a primitive type otherwise.
 * for `file` specifies the path to an existing file. The data are separated by comma by default. 
