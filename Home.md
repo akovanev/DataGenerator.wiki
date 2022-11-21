@@ -20,6 +20,11 @@ There are three main ways how the `DataScheme` can be obtained.
 
 The [DG](https://github.com/akovanev/DataGenerator/blob/master/Akov.DataGenerator/DG.cs) output for the first two can then be represented as a json string or a generic object or collection.
 ```csharp
+// Create DataScheme
+DataScheme GetFromFile(string filename)
+DataScheme GetFromType<T>()
+
+// Generate data
 string GenerateJson(DataScheme scheme)
 string GenerateJsonCollection(DataScheme scheme, int count)
 T GenerateObject<T>(DataScheme scheme)
