@@ -1,5 +1,6 @@
 | Version  | Change  |
 |---|---|
+| **1.6.0**  | `ByteArray`, `Decimal`, and `Phone` generators added. `String` improved. `DG` extended with collections. `Calc` extensions added. Thread safety fix for `RandomFactory`  |
 | **1.5.2**  | Custom generators support added for attributes and mapper profiles. |
 | **1.5.1**  | net7.0;net6.0;netstandard2.1 support added. |
 | **1.5.0**  | Assigning the properties values added to mapper profiles.  |
