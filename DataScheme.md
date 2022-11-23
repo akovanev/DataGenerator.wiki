@@ -220,21 +220,18 @@ public class DgStudent
     [DgFailure(NullProbability = 0.1)]
     public string? FirstName { get; set; }
 
-    [DgSource("lastnames.txt")]
+    [DgSource(ResourceType.LastNames, true)]
     [DgFailure(NullProbability = 0.1)]
     public string? LastName { get; set; }
 
     [DgCalc] //supposed to be calculated
     public string? FullName { get; set; }
-
-    [DgGenerator(TemplateType.Phone)]
-    [DgPattern("+45 ## ## ## ##;+420 ### ### ###")]
-    [DgFailure(NullProbability = 0.05)]
-    public string? Phone { get; set; }
-
-    [DgGenerator("my_custom_uint_generator")]
+    
+    [DgGenerator(StudentGeneratorFactory.UintGenerator)]
     [DgRange(Max = 5)]
     public int Year { get; set; }
+    
+    public DgAddress? CompanyAddress { get; set; }
 
     [DgName("test_variant")]
     public Variant Variant { get; set; }
@@ -245,7 +242,7 @@ public class DgStudent
     public int[]? TestAnswers { get; set; }
 
     [DgName("encoded_solution")]
-    [DgPattern("abcdefghijklmnopqrstuvwxyz0123456789")]
+    [DgPattern(StringGenerator.AbcNum)]
     [DgLength(Min = 15, Max = 50)]
     [DgSpacesCount(Min = 1, Max = 3)]
     [DgFailure(
@@ -266,15 +263,37 @@ public class DgStudent
 
     public List<DgSubject>? Subjects { get; set; }
 
-    public DgSubject? Subject { get; set; }
-
     [DgPattern("##.##")]
     [DgRange(Min = 9.50, Max = 99.50)]
     public Decimal Discount { get; set; }
-        
+    
     [DgLength(Min = 4, Max = 16)]
     [DgFailure(NullProbability = 0.1)]
     public byte[]? Signature { get; set; }
+}
+
+public class DgAddress
+{
+    [DgSource(ResourceType.Companies, true)]
+    [DgFailure(NullProbability = 0.1)]
+    public string? Company { get; set; }
+        
+    [DgGenerator(TemplateType.Phone)]
+    [DgPattern("+45 ## ## ## ##;+420 ### ### ###")]
+    [DgFailure(NullProbability = 0.05)]
+    public string? Phone { get; set; }
+    
+    [DgSource(ResourceType.Addresses, true)]
+    [DgFailure(NullProbability = 0.2)]
+    public string? AddressLine { get; set; } 
+    
+    [DgSource(ResourceType.Cities, true)]
+    [DgFailure(NullProbability = 0.1)]
+    public string? City { get; set; } 
+    
+    [DgSource(ResourceType.Countries, true)]
+    [DgFailure(NullProbability = 0.15)]
+    public string? Country { get; set; } 
 }
 
 // ...
