@@ -31,6 +31,7 @@ Complex types:
 * `object` the object from definition.
 * `array` the array.
 * `file` the file of values that will be transformed to the `set` primitive type.
+* `resource` the embedded file of values that will be transformed to the `set` primitive type.
 * `calc` the calculated property. Having it means that a custom generator, specifying the property behaviour, and derived from the `CalcGeneratorBase` should be added to the `GeneratorFactory`.
  
 `pattern` 
@@ -40,7 +41,8 @@ Complex types:
 * for `double`, `decimal`, `guid`, `datetime` specifies the output format, e.g. "0.00", "yyyy-MM-dd" etc.
 * for `object` points to the definition name.
 * for `array` points to the definition name if it represents the object type, and to a primitive type otherwise.
-* for `file` specifies the path to an existing file. The data are separated by comma by default. 
+* for `file` specifies the path to an existing file. The data are separated by comma by default.
+* for `resource` specifies the type name in the assembly and the path to the resource. 
 
 `subpattern` is a primitive type pattern used only within arrays of primitive types.
 ```
