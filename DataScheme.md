@@ -24,6 +24,7 @@ Primitive types:
 * `decimal` the decimal.
 * `datetime` the datatime.
 * `phone` the phone.
+* `email` the email.
 * `bytearray` array of bytes.
 
 Complex types:
@@ -284,6 +285,10 @@ public class DgAddress
     [DgPattern("+45 ## ## ## ##;+420 ### ### ###")]
     [DgFailure(NullProbability = 0.05)]
     public string? Phone { get; set; }
+
+    [DgGenerator(TemplateType.Email)]
+    [DgFailure(NullProbability = 0.1)]
+    public string? Email { get; set; }
     
     [DgSource(ResourceType.Addresses, true)]
     [DgFailure(NullProbability = 0.2)]
@@ -352,6 +357,7 @@ public class StudentsTestProfile : DgProfileBase
             .Property(s => s.Phone).UseGenerator(TemplateType.Phone)
                 .Pattern("+45 ## ## ## ##;+420 ### ### ###")
                 .Failure(nullable: 0.05)
+            .Property(s => s.Email).UseGenerator(TemplateType.Email).Failure(nullable: 0.1)
             .Property(s => s.AddressLine).FromResource(ResourceType.Addresses).Failure(nullable: 0.25)
             .Property(s => s.City).FromResource(ResourceType.Cities).Failure(nullable: 0.1)
             .Property(s => s.Country).FromResource(ResourceType.Countries).Failure(nullable: 0.15);
