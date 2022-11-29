@@ -26,7 +26,7 @@ Primitive types:
 * `phone` the phone.
 * `email` the email.
 * `bytearray` array of bytes.
-* `compositestring` appends list of substrings.
+* `composite` appends list of substrings.
 
 Complex types:
 
