@@ -1,5 +1,6 @@
 | Version  | Change  |
 |---|---|
+| **1.6.3**  | Simple alpha version of `CompositeStringGenerator` added. |
 | **1.6.2**  | Simple alpha version of `EmailGenerator` added. |
 | **1.6.1**  | Embedded resources added. Predefined lists of values for names, companies, addresses, cities, countries. |
 | **1.6.0**  | `ByteArray`, `Decimal`, and `Phone` generators added. `String` improved. `DG` extended with collections. `Calc` extensions added. Thread safety fix for `RandomFactory` implemented. |
