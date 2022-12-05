@@ -25,6 +25,7 @@ Primitive types:
 * `datetime` the datatime.
 * `phone` the phone.
 * `email` the email.
+* `ipV4` the ip.
 * `bytearray` array of bytes.
 * `composite` appends list of substrings.
 
@@ -302,6 +303,10 @@ public class DgAddress
     [DgSource(ResourceType.Countries, true)]
     [DgFailure(NullProbability = 0.15)]
     public string? Country { get; set; } 
+
+    [DgGenerator(TemplateType.IpV4)]
+    [DgFailure(NullProbability = 0.1)]
+    public string? IpAddress { get; set; }
 }
 
 // ...
@@ -361,7 +366,8 @@ public class StudentsTestProfile : DgProfileBase
             .Property(s => s.Email).UseGenerator(TemplateType.Email).Failure(nullable: 0.1)
             .Property(s => s.AddressLine).FromResource(ResourceType.Addresses).Failure(nullable: 0.25)
             .Property(s => s.City).FromResource(ResourceType.Cities).Failure(nullable: 0.1)
-            .Property(s => s.Country).FromResource(ResourceType.Countries).Failure(nullable: 0.15);
+            .Property(s => s.Country).FromResource(ResourceType.Countries).Failure(nullable: 0.15)
+            .Property(s => s.IpAddress).UseGenerator(TemplateType.IpV4).Failure(nullable: 0.1);
         
         ForType<Subject>()
             .Property(s => s.EncodedDescription).HasJsonName("encoded_description")
