@@ -39,6 +39,19 @@ T GenerateObject<T>(DgProfileBase profile)
 IEnumerable<T> GenerateObjectCollection<T>(DgProfileBase profile, int count)
 ```
 
+#### Use last run results
+
+This option can be useful if a test failed and you would like to run it again against the same data.  
+
+```csharp
+var runBehavior = new StoreToFileRunBehavior();
+var dg = new DG(new StudentGeneratorFactory(), runBehavior: runBehavior);
+dg.GenerateJson<StudentCollection>(profile!, useLast: true);
+// Clear data when not needed anymore
+runBehavior.ClearResult(nameof(StudentCollection)); 
+
+```
+
 ## What should you be aware of?
 
 At this moment, object generation is literally deserialization of the built json. 
