@@ -1,5 +1,6 @@
 | Version  | Change  |
 |---|---|
+| **1.8.0**  | Performance improvements. _Breaking change:_ class `Property` was changed to record. |
 | **1.7.1**  | Simple alpha version of `IpGenerator` added. |
 | **1.7.0**  | Save and read from last run results option added. |
 | **1.6.4**  | Simple alpha version of `CompositeStringGenerator` added. |
