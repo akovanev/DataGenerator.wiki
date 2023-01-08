@@ -1,6 +1,7 @@
 | Version  | Change  |
 |---|---|
-| **1.8.2**  | Memory usage improvements |
+| **1.9.0**  | Alpha version for default type values added. Profile based. |
+| **1.8.2**  | Memory usage improvements. |
 | **1.8.1**  | Memory usage improvements. |
 | **1.8.0**  | Performance improvements. _Breaking change:_ class `Property` was changed to record. |
 | **1.7.1**  | Simple alpha version of `IpGenerator` added. |
