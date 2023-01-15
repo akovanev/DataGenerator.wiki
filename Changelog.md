@@ -1,6 +1,6 @@
 | Version  | Change  |
 |---|---|
-| **1.9.1**  | Option to add missing types in profiles automatically added. |
+| **1.9.1**  | Option to automatically add missing types in profiles  added. |
 | **1.9.0**  | Alpha version for default type values added. Profile based. |
 | **1.8.2**  | Memory usage improvements. |
 | **1.8.1**  | Memory usage improvements. |
