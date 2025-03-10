@@ -2,7 +2,7 @@
 
 | Version | Change |
 |---------|------------|
-| 2.1.3   | Add `LongGenerator. |
+| 2.1.3   | Add `LongGenerator`. |
 | 2.1.2   | Add support for `required` properties. Generate XML comments. |
 | 2.1.1   | Add `FromCollection` function. |
 | 2.1.0   | Add support for arrays, `DateTimeOffsetGenerator`, the `Ignore` method. |
